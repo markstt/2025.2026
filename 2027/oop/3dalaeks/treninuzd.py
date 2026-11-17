@@ -49,7 +49,7 @@ Grāmatas nosaukums: "Epifānijas"
 Grāmatas izdošanas gads: 2022
 1.5. uzdevums.
 
-Izveido klasei „Gramata” metodi „aprekinat(kaveto_dienu_skaits)”, kas aprēķina un atgriež grāmatas nodošanas termiņa kavējuma maksu pēc šādas formulas (2 punkti): "kavējuma maksa = [lappušu skaits] * 0,01 * [kavēto dienu skaits]". Rezultātu noapaļo līdz diviem cipariem aiz komata (1 punkts). Izmantojot šo metodi, aprēķini un atbilstoši piemēram izvadi grāmatas „epifanijas” kavējuma maksu, ja tā ir nodota piecas dienas pēc termiņa (1 punkts).
+Izveido klasei „Gramata” metodi „aprekinat(kaveto_dienu_skaits)”, kas aprēķina un atgriež grāmatas nodošanas termiņa kavējuma maksu pēc šādas formulas (2 punkti): "". Rezultātu noapaļo līdz diviem cipariem aiz komata (1 punkts). Izmantojot šo metodi, aprēķini un atbilstoši piemēram izvadi grāmatas „epifanijas” kavējuma maksu, ja tā ir nodota piecas dienas pēc termiņa (1 punkts).
 
 Izvades piemērs:
 
@@ -144,7 +144,7 @@ class Gramata:
         self.zanrs = zanrs
         self.gads = gads
         self.statuss = statuss
-
+    
     def paradit_informaciju(self):
         print("Nosaukums:", self.nosaukums)
         print("Lappušu skaits:", self.skaits)
@@ -158,9 +158,15 @@ class Gramata:
         print("Autors: ", self.autors)
         print("Nosaukums:" , self.nosaukums)
         print("Gads:", self.gads)
+    def aprekinat(self, kaveto_dienu_skaits):
+        if kaveto_dienu_skaits >= 5:
+            kavejuma_maksa = self.skaits * 0.01 * kaveto_dienu_skaits
+            return round(kavejuma_maksa,2)
+        return("Ja kaverets mazak par 5 dienam maksa neņemas")
 
+    
 
-managramata = Gramata(
+epifanijas = Gramata(
     "Epifānijas",
     304,
     "9789934036101",
@@ -169,5 +175,57 @@ managramata = Gramata(
     2022,
     "pieejama"
 )
-managramata.paradit_informaciju()
-managramata.izvadit()
+epifanijas.paradit_informaciju()
+epifanijas.izvadit()
+maksa = epifanijas.aprekinat(5)
+print(f'Grāmatas "{epifanijas.nosaukums}" kavējuma maksa ir {maksa} EUR.')
+
+class Fantazija(Gramata):
+    def aprekinat(self, kaveto_dienu_skaits):
+        if kaveto_dienu_skaits >= 10:
+            kavejuma_maksa = super().aprekinat(kaveto_dienu_skaits)
+            kavejumaMaksaFantazijazanrs = kavejuma_maksa * 1.01 
+            return round(kavejumaMaksaFantazijazanrs,2)
+        return("Ja kaverets mazak par 10 dienam maksa neņemas")
+
+    
+
+    pass
+
+harijs = Fantazija(
+    "Harijs Poters un Filozofu akmens",
+    223,
+    "9780747532699",
+    "Dž. K. Roulinga",
+    "fantāzija",
+    1997,
+    "pieejama"
+)
+maksa = harijs.aprekinat(10)
+print(f'Grāmatas "{harijs.nosaukums}" kavējuma maksa ir {maksa} EUR.')
+class GramatuKatalogs:
+    def __init__(self):
+        self.gramatas = [] 
+    def pievienot(self, gramata):
+        self.gramatas.append(gramata)
+        print(f'Grāmata "{gramata.nosaukums}" ir veiksmīgi pievienota')
+    def atjauninat_statusu(self,isbn,jauns_status):
+        for gramata in self.gramatas:
+            if gramata.isbn == isbn:
+                gramata.statuss = jauns_status
+                print(f'Grāmatai ar ISBN "{gramata.isbn}" statuss ir atjaunināts uz "{jauns_status}"')
+                return
+            print(f'Grāmata ar ISBN "{gramata.isbn}" nav atrasta katalogā.')
+    def nonemt(self,isbn):
+        for gramata in self.gramatas:
+            if gramata.isbn == isbn:
+                self.gramatas.remove(gramata)
+            print(f'Grāmatai ar ISBN "{gramata.isbn}" ir veiksmīgi nodzēsta no kataloga.')
+            return
+        print(f'Grāmata ar ISBN "{gramata.isbn}" nav atrasta katalogā.')
+katalogs = GramatuKatalogs()
+
+katalogs.pievienot(epifanijas)
+katalogs.pievienot(harijs)
+katalogs.atjauninat_statusu(harijs.isbn,"nav pieejama")
+katalogs.nonemt(epifanijas.isbn)

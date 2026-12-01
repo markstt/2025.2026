@@ -20,14 +20,7 @@ if rezultats != -1:
     print(f"Salidzinjaumu skaits: {salidzinajums}")
 else:
     print("Nav atrasts")
-rezultats,salidzinajums = linear_search(saraksts , "Jānis")
 
-if rezultats != -1:
-    print(f"Skolnieks tika atrasts : {saraksts[rezultats]}")
-    print(f"Indeks : {rezultats}")
-    print(f"Salidzinjaumu skaits: {salidzinajums}")
-else:
-    print("Nav atrasts")
 rezultats,salidzinajums = linear_search(saraksts , "Laura")
 
 if rezultats != -1:
@@ -37,6 +30,14 @@ if rezultats != -1:
 else:
     print("Nav atrasts")
 rezultats,salidzinajums = linear_search(saraksts , "Mārtiņš")
+
+if rezultats != -1:
+    print(f"Skolnieks tika atrasts : {saraksts[rezultats]}")
+    print(f"Indeks : {rezultats}")
+    print(f"Salidzinjaumu skaits: {salidzinajums}")
+else:
+    print("Nav atrasts")
+rezultats,salidzinajums = linear_search(saraksts , "Janis")
 
 if rezultats != -1:
     print(f"Skolnieks tika atrasts : {saraksts[rezultats]}")

@@ -51,3 +51,4 @@ gramatas.pievienot(3)
 
 gramatas.izsniegt(5)
 gramatas.paradit_info()
+#ieskaite

@@ -26,3 +26,4 @@ meklejamais = 412
 rezultats = meklet(saraksts, meklejamais)
 
 print("Meklējamā skaitļa indekss:", rezultats)
+#ieskaite

@@ -13,3 +13,4 @@ Atbildes teksts Jautājums 3"""
 #3.[2,5,6,8]
 #4.3
 #5.O(N KVADRATA)
+#ieskaite
